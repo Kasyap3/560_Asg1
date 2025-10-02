@@ -1,0 +1,253 @@
+[
+  {
+    "problem_id": "p3",
+    "problem_name": "Fibonacci Number",
+    "initial_pass_rate": 0.0,
+    "final_pass_rate": 1.0,
+    "improvement": 1.0,
+    "iterations_used": 2,
+    "iterations": [
+      {
+        "iteration": 0,
+        "code": "```python\ndef fibonacci(n):\n    if n <= 0:\n        return \"Input should be a positive integer\"\n    elif n == 1:\n        return 0\n    elif n == 2:\n        return 1\n    else:\n        a, b = 0, 1\n        for _ in range(2, n):\n            a, b = b, a + b\n        return b\n```",
+        "pass_rate": 0.0,
+        "test_results": [
+          {
+            "passed": false,
+            "input": {
+              "n": 0
+            },
+            "expected": 0,
+            "actual": "Input should be a positive integer",
+            "error": null
+          },
+          {
+            "passed": false,
+            "input": {
+              "n": 1
+            },
+            "expected": 1,
+            "actual": 0,
+            "error": null
+          },
+          {
+            "passed": false,
+            "input": {
+              "n": 10
+            },
+            "expected": 55,
+            "actual": 34,
+            "error": null
+          },
+          {
+            "passed": false,
+            "input": {
+              "n": 15
+            },
+            "expected": 610,
+            "actual": 377,
+            "error": null
+          }
+        ]
+      },
+      {
+        "iteration": 1,
+        "code": "```python\ndef fibonacci(n):\n    if not isinstance(n, int) or n <= 0:\n        return \"Input should be a positive integer\"\n    elif n == 1:\n        return 1\n    else:\n        a, b = 0, 1\n        for _ in range(2, n):\n            a, b = b, a + b\n        return b\n```",
+        "pass_rate": 0.25,
+        "test_results": [
+          {
+            "passed": false,
+            "input": {
+              "n": 0
+            },
+            "expected": 0,
+            "actual": "Input should be a positive integer",
+            "error": null
+          },
+          {
+            "passed": true,
+            "input": {
+              "n": 1
+            },
+            "expected": 1,
+            "actual": 1,
+            "error": null
+          },
+          {
+            "passed": false,
+            "input": {
+              "n": 10
+            },
+            "expected": 55,
+            "actual": 34,
+            "error": null
+          },
+          {
+            "passed": false,
+            "input": {
+              "n": 15
+            },
+            "expected": 610,
+            "actual": 377,
+            "error": null
+          }
+        ]
+      },
+      {
+        "iteration": 2,
+        "code": "```python\ndef fibonacci(n):\n    if not isinstance(n, int) or n < 0:\n        return \"Input should be a non-negative integer\"\n    elif n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        a, b = 0, 1\n        for _ in range(2, n + 1):\n            a, b = b, a + b\n        return b\n```",
+        "pass_rate": 1.0,
+        "test_results": [
+          {
+            "passed": true,
+            "input": {
+              "n": 0
+            },
+            "expected": 0,
+            "actual": 0,
+            "error": null
+          },
+          {
+            "passed": true,
+            "input": {
+              "n": 1
+            },
+            "expected": 1,
+            "actual": 1,
+            "error": null
+          },
+          {
+            "passed": true,
+            "input": {
+              "n": 10
+            },
+            "expected": 55,
+            "actual": 55,
+            "error": null
+          },
+          {
+            "passed": true,
+            "input": {
+              "n": 15
+            },
+            "expected": 610,
+            "actual": 610,
+            "error": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "problem_id": "p7",
+    "problem_name": "Find Missing Number",
+    "initial_pass_rate": 0.0,
+    "final_pass_rate": 1.0,
+    "improvement": 1.0,
+    "iterations_used": 1,
+    "iterations": [
+      {
+        "iteration": 0,
+        "code": "```python\ndef find_missing(nums):\n    n = len(nums) + 1\n    expected_sum = n * (n + 1) // 2\n    actual_sum = sum(nums)\n    return expected_sum - actual_sum\n```",
+        "pass_rate": 0.0,
+        "test_results": [
+          {
+            "passed": false,
+            "input": {
+              "nums": [
+                3,
+                0,
+                1
+              ]
+            },
+            "expected": 2,
+            "actual": 6,
+            "error": null
+          },
+          {
+            "passed": false,
+            "input": {
+              "nums": [
+                0,
+                1
+              ]
+            },
+            "expected": 2,
+            "actual": 5,
+            "error": null
+          },
+          {
+            "passed": false,
+            "input": {
+              "nums": [
+                9,
+                6,
+                4,
+                2,
+                3,
+                5,
+                7,
+                0,
+                1
+              ]
+            },
+            "expected": 8,
+            "actual": 18,
+            "error": null
+          }
+        ]
+      },
+      {
+        "iteration": 1,
+        "code": "```python\ndef find_missing(nums):\n    n = len(nums)\n    expected_sum = n * (n + 1) // 2\n    actual_sum = sum(set(nums))  # Remove duplicates by converting to set\n    return expected_sum - actual_sum\n```",
+        "pass_rate": 1.0,
+        "test_results": [
+          {
+            "passed": true,
+            "input": {
+              "nums": [
+                3,
+                0,
+                1
+              ]
+            },
+            "expected": 2,
+            "actual": 2,
+            "error": null
+          },
+          {
+            "passed": true,
+            "input": {
+              "nums": [
+                0,
+                1
+              ]
+            },
+            "expected": 2,
+            "actual": 2,
+            "error": null
+          },
+          {
+            "passed": true,
+            "input": {
+              "nums": [
+                9,
+                6,
+                4,
+                2,
+                3,
+                5,
+                7,
+                0,
+                1
+              ]
+            },
+            "expected": 8,
+            "actual": 8,
+            "error": null
+          }
+        ]
+      }
+    ]
+  }
+]

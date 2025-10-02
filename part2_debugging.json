@@ -1,0 +1,41 @@
+[
+  {
+    "case_number": 1,
+    "problem_id": "p3",
+    "llm_family": "Groq",
+    "strategy": "cot",
+    "original_pass_rate": 0.0,
+    "original_code": "```python\ndef fibonacci(n):\n    if n <= 0:\n        return \"Input should be a positive integer.\"\n    elif n == 1:\n        return 0\n    elif n == 2:\n        return 1\n    else:\n        a, b = 0, 1\n        for _ in range(2, n):\n            a, b = b, a + b\n        return b\n```",
+    "diagnosis": "Off-by-one error in Fibonacci loop iteration",
+    "repair_prompt": "Debug and fix this code.\n\nProblem: Calculate nth Fibonacci number. def fibonacci(n):\n\nFailed Code:\n```python\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return \"Input should be a positive integer.\"\n    elif n == 1:\n        return 0\n    elif n == 2:\n        return 1\n    else:\n        a, b = 0, 1\n        for _ in range(2, n):\n            a, b = b, a + b\n        return b\n```\n```\n\nTest that failed:\nInput: {'n': 0}\nExpected: 0\nGot: Input should be a positive integer.\n\n\nFix the issue and provide ONLY the corrected Python function code.",
+    "improved_code": "```python\ndef fibonacci(n):\n    if not isinstance(n, int) or n < 0:\n        return \"Input should be a non-negative integer.\"\n    elif n == 0:\n        return 0\n    elif n == 1:\n        return 0\n    elif n == 2:\n        return 1\n    else:\n        a, b = 0, 1\n        for _ in range(2, n):\n            a, b = b, a + b\n        return b\n```",
+    "improved_pass_rate": 0.25,
+    "improvement": 0.25
+  },
+  {
+    "case_number": 2,
+    "problem_id": "p4",
+    "llm_family": "OpenRouter-Mock",
+    "strategy": "cot",
+    "original_pass_rate": 0.0,
+    "original_code": "# Code generation failed",
+    "diagnosis": "Runtime error: No function found",
+    "repair_prompt": "Debug and fix this code.\n\nProblem: Check if string with '()', '{}', '[]' has valid bracket order. def is_valid(s):\n\nFailed Code:\n```python\n# Code generation failed\n```\n\nTest that failed:\nInput: {'s': '()'}\nExpected: True\nGot: None\nError: No function found\n\nFix the issue and provide ONLY the corrected Python function code.",
+    "improved_code": "```python\ndef is_valid(s):\n    stack = []\n    bracket_map = {')': '(', '}': '{', ']': '['}\n    for c in s['s']:\n        if c in bracket_map.values():\n            stack.append(c)\n        elif c in bracket_map.keys():\n            if not stack or bracket_map[c] != stack.pop():\n                return False\n    return not stack\n```",
+    "improved_pass_rate": 0.0,
+    "improvement": 0.0
+  },
+  {
+    "case_number": 3,
+    "problem_id": "p4",
+    "llm_family": "OpenRouter-Mock",
+    "strategy": "self_planning",
+    "original_pass_rate": 0.0,
+    "original_code": "# Code generation failed",
+    "diagnosis": "Runtime error: No function found",
+    "repair_prompt": "Debug and fix this code.\n\nProblem: Check if string with '()', '{}', '[]' has valid bracket order. def is_valid(s):\n\nFailed Code:\n```python\n# Code generation failed\n```\n\nTest that failed:\nInput: {'s': '()'}\nExpected: True\nGot: None\nError: No function found\n\nFix the issue and provide ONLY the corrected Python function code.",
+    "improved_code": "```python\ndef is_valid(s):\n    stack = []\n    bracket_map = {')': '(', '}': '{', ']': '['}\n    for c in s['s']:\n        if c in bracket_map.values():\n            stack.append(c)\n        elif c in bracket_map.keys():\n            if not stack or bracket_map[c] != stack.pop():\n                return False\n    return not stack\n```",
+    "improved_pass_rate": 0.0,
+    "improvement": 0.0
+  }
+]

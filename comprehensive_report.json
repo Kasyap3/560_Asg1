@@ -1,0 +1,17 @@
+{
+  "timestamp": "1759417116.857269",
+  "part1": {
+    "total_experiments": 40,
+    "perfect_solutions": 24,
+    "average_pass_at_k": 0.6
+  },
+  "part2": {
+    "cases_analyzed": 3,
+    "average_improvement": 0.08333333333333333
+  },
+  "part3": {
+    "strategy": "Test-Driven Iterative Refinement (TDIR)",
+    "problems_tested": 2,
+    "average_improvement": 1.0
+  }
+}
