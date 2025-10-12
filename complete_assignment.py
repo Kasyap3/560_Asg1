@@ -1047,21 +1047,6 @@ def main():
     save_all_results(part1_results, part2_cases, part3_results)
     generate_markdown_report(part1_results, part2_cases, part3_results)
     
-    print("\n" + "="*80)
-    print("ASSIGNMENT COMPLETE!")
-    print("="*80)
-    print("\nGenerated Files:")
-    print("1. part1_results.json - All Part 1 experimental data")
-    print("2. part2_debugging.json - Debugging case details")
-    print("3. part3_innovation.json - TDIR strategy results")
-    print("4. comprehensive_report.json - Summary statistics")
-    print("5. ASSIGNMENT_REPORT.md - Full markdown report (ready for PDF)")
-    print("\nNext Steps:")
-    print("1. Review ASSIGNMENT_REPORT.md")
-    print("2. Add any additional analysis or discussion")
-    print("3. Convert to PDF for submission")
-    print("4. Create GitHub repository with all code and results")
-    print("="*80)
 
 if __name__ == "__main__":
     main()
